@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  /* Academic typography scale — tuned for SimSun + Times New Roman readability */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 0.96rem;
+  --text-sm--line-height: 1.78;
+  --text-base: 1.08rem;
+  --text-base--line-height: 1.9;
+  --text-lg: 1.22rem;
+  --text-lg--line-height: 1.68;
+  --text-xl: 1.38rem;
+  --text-xl--line-height: 1.48;
+  --text-2xl: 1.64rem;
+  --text-2xl--line-height: 1.38;
+  --text-3xl: 1.96rem;
+  --text-3xl--line-height: 1.28;
+  --text-4xl: 2.3rem;
+  --text-4xl--line-height: 1.22;
+
+  --font-sans: "Times New Roman", "SimSun", "Songti SC", "STSong", "NSimSun", serif;
+  --font-serif: "Times New Roman", "SimSun", "Songti SC", "STSong", "NSimSun", serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+@layer base {
+  :root {
+    /* Primary Blue Academic Page Theme */
+    --surface-page: #f4f7fc;
+    --surface-card: #ffffff;
+    --surface-subtle: #ecf2fb;
+    --surface-accent-soft: #eff6ff;
+    --border-soft: #d4e0f0;
+    --border-strong: #a7bfe0;
+    --ink-primary: #0f1d35;
+    --ink-secondary: #2c415e;
+    --ink-muted: #566c8a;
+
+    /* Primary Brand Accent (Sapphire Blue) */
+    --algo-accent: #1d4ed8;
+    --algo-accent-deep: #1e3a8a;
+    --algo-accent-soft: #eff6ff;
+    --algo-accent-border: #bfdbfe;
+
+    /* Visualization Red & Blue Semantic Grammar */
+    --viz-blue: #1d4ed8;
+    --viz-blue-mid: #2563eb;
+    --viz-blue-bg: #eff6ff;
+    --viz-blue-border: #93c5fd;
+    --viz-blue-deep: #1e3a8a;
+
+    --viz-red: #dc2626;
+    --viz-red-deep: #b91c1c;
+    --viz-red-bg: #fef2f2;
+    --viz-red-border: #fca5a5;
+
+    --viz-slate: #475569;
+    --viz-slate-bg: #f8fafc;
+    --viz-slate-border: #cbd5e1;
+
+    /* Legacy semantic tokens mapped cleanly to Blue / Red / Neutral */
+    --algo-l: #1d4ed8;
+    --algo-l-bg: #eff6ff;
+    --algo-l-border: #93c5fd;
+    --algo-g: #dc2626;
+    --algo-g-bg: #fef2f2;
+    --algo-g-border: #fca5a5;
+    --algo-pivot: #b91c1c;
+    --algo-pivot-bg: #fee2e2;
+    --algo-pivot-border: #f87171;
+    --algo-u: #94a3b8;
+    --algo-u-bg: #f1f5f9;
+    --algo-e: #1e3a8a;
+    --algo-e-bg: #dbeafe;
+  }
+
+  html {
+    font-size: 16.5px;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: "Times New Roman", "SimSun", "Songti SC", "STSong", "NSimSun", serif;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: "Times New Roman", "SimSun", "Songti SC", "STSong", "NSimSun", serif;
+  }
+
+  p {
+    line-height: 1.9;
+  }
+
+  li {
+    line-height: 1.85;
+  }
+
+  code, pre, .font-mono {
+    font-family: "Consolas", "Courier New", monospace;
+  }
+
+  svg text {
+    font-family: "Times New Roman", "SimSun", "Songti SC", "STSong", "NSimSun", serif;
+  }
+}
+
+.font-math {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+
+/* KaTeX Math Rendering — Cambria Math primary with SimSun for embedded CJK \text{} */
+.katex {
+  font-family: "Cambria Math", "STIX Two Math", KaTeX_Main, "Times New Roman", serif;
+  font-size: 1.08em;
+}
+
+.katex .mathnormal {
+  font-family: "Cambria Math", "STIX Two Math", KaTeX_Math, serif;
+  font-style: italic;
+}
+
+.katex .mathit {
+  font-family: "Cambria Math", "STIX Two Math", KaTeX_Main, serif;
+  font-style: italic;
+}
+
+.katex .mathrm,
+.katex .mord:not(.mathnormal):not(.mathit):not(.mathcal):not(.mathbb):not(.mathfrak):not(.text),
+.katex .mbin,
+.katex .mrel,
+.katex .mpunct,
+.katex .mopen:not(.delimsizing),
+.katex .mclose:not(.delimsizing),
+.katex .mop:not(.op-symbol) {
+  font-family: "Cambria Math", "STIX Two Math", KaTeX_Main, serif;
+}
+
+.katex .text,
+.katex .text .mord {
+  font-family: "Times New Roman", "SimSun", "Songti SC", "STSong", serif;
+}
+
+.katex-display {
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Custom slim scrollbar in cool slate-blue */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bfcfe5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93aed3;
+}
+
+/* Subtle transition helpers for tiles */
+.algo-tile {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 150ms ease;
+}
