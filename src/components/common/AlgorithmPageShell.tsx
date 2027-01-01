@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Sparkles, BookOpen, Sigma } from 'lucide-react';
 import type { ComplexityMetric } from '../../types/curriculum';
 import { ComplexityCards } from './ComplexityCards';
@@ -24,6 +24,9 @@ export function AlgorithmPageShell({
   explanation,
   complexityLab,
 }: AlgorithmPageShellProps) {
+  const stage = useRef<HTMLElement>(null);
+  const concepts = useRef<HTMLElement>(null);
+  const proof = useRef<HTMLElement>(null);
   return (
     <div className="mx-auto max-w-6xl space-y-11 pb-24">
       {/* Header + Core Idea */}
@@ -44,18 +47,24 @@ export function AlgorithmPageShell({
             {coreIdea}
           </p>
         </div>
+        <nav className="lab-jump" aria-label="实验内跳转">
+          <button onClick={() => stage.current?.scrollIntoView()}>交互演示</button>
+          <button className="jump-player" onClick={() => stage.current?.querySelector('[data-player]')?.scrollIntoView({ block: 'center' })}>播放控制</button>
+          <button onClick={() => concepts.current?.scrollIntoView()}>算法原理</button>
+          <button onClick={() => proof.current?.scrollIntoView()}>复杂度证明</button>
+        </nav>
       </header>
 
       {/* Hero Interactive Visualization Stage */}
       <section
-        aria-label="交互式可视化舞台"
+        ref={stage} aria-label="交互式可视化舞台"
         className="rounded-2xl border border-[var(--border-soft)] bg-white p-6 sm:p-8 shadow-sm space-y-6"
       >
         {visualization}
       </section>
 
       {/* Algorithm Principle & Key Insights */}
-      <section className="space-y-5">
+      <section ref={concepts} className="space-y-5">
         <div className="flex items-center gap-2.5 border-b border-[var(--border-soft)] pb-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
             <BookOpen className="h-4.5 w-4.5" />
@@ -70,7 +79,7 @@ export function AlgorithmPageShell({
       </section>
 
       {/* Dedicated Complexity Analysis & Interactive Proof Lab */}
-      <section className="space-y-5">
+      <section ref={proof} className="space-y-5">
         <div className="flex items-center gap-2.5 border-b border-[var(--border-soft)] pb-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
             <Sigma className="h-4.5 w-4.5" />
