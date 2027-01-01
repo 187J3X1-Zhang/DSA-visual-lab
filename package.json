@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "build:single": "tsc -b && node scripts/build-single-html.mjs",
     "preview": "vite preview",
+    "test:study": "tsx scripts/verify-study.ts",
     "test:traces": "npx tsx scripts/verify-traces.ts"
   },
   "dependencies": {

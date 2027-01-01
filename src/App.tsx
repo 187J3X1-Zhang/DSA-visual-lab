@@ -1,111 +1,86 @@
-import { useEffect, useState } from 'react';
-import { Menu } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ChevronRight, Menu, PanelLeft, Search } from 'lucide-react';
 import { CURRICULUM } from './registry/curriculum';
 import { Sidebar } from './components/layout/Sidebar';
 import { DashboardHome } from './components/layout/DashboardHome';
-import { ChapterPlaceholder } from './components/layout/ChapterPlaceholder';
+import { SearchDialog } from './components/layout/SearchDialog';
+import { StudyActions } from './components/layout/StudyActions';
+import { collections, lessons, routeFor, useStudy } from './study';
+import './lab.css';
 
-interface RouteState {
-  chapterId: string | null;
-  algorithmId: string | null;
-}
-
-function parseHash(): RouteState {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw) return { chapterId: null, algorithmId: null };
-  const [chapterId, algorithmId] = raw.split('/');
-  const chapter = CURRICULUM.find((c) => c.id === chapterId);
-  if (!chapter) return { chapterId: null, algorithmId: null };
-  if (algorithmId && chapter.algorithms.some((a) => a.id === algorithmId)) {
-    return { chapterId: chapter.id, algorithmId };
-  }
-  return { chapterId: chapter.id, algorithmId: null };
+function parseHash() {
+  const [id, moduleId] = location.hash.replace(/^#\/?/, '').split('/');
+  const chapter = CURRICULUM.find(c => c.id === id);
+  const active = chapter?.algorithms.find(a => a.id === moduleId && a.component);
+  const current = chapter?.id ?? (id === 'saved' || id === 'learned' ? id : '');
+  return { current, chapter, active };
 }
 
 export default function App() {
-  const [route, setRoute] = useState<RouteState>(() => parseHash());
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [{ current, chapter, active }, setRoute] = useState(parseHash);
+  const [collapsed, setCollapsed] = useState(false);
+  const [search, setSearch] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const study = useStudy(active);
+  const label = chapter?.title ?? (current === 'saved' || current === 'learned' ? collections[current] : '实验总览');
+  const Active = active?.component;
+  const index = active ? lessons.indexOf(active) : -1;
 
   useEffect(() => {
-    const onHashChange = () => setRoute(parseHash());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const change = () => {
+      drawer.current?.close();
+      setSearch(false);
+      setRoute(parseHash());
+      window.scrollTo(0, 0);
+    };
+    const shortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        drawer.current?.close();
+        setSearch(true);
+      }
+    };
+    window.addEventListener('hashchange', change);
+    window.addEventListener('keydown', shortcut);
+    return () => {
+      window.removeEventListener('hashchange', change);
+      window.removeEventListener('keydown', shortcut);
+    };
   }, []);
+  useEffect(() => {
+    document.title = (active?.title ?? label) + ' · DSA Visual Lab';
+  }, [active, label]);
 
-  const navigate = (chapterId: string | null, algorithmId: string | null) => {
-    const nextHash = chapterId
-      ? algorithmId
-        ? `#/${chapterId}/${algorithmId}`
-        : `#/${chapterId}`
-      : '#/';
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    } else {
-      setRoute({ chapterId, algorithmId });
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
-
-  const activeChapter = route.chapterId
-    ? CURRICULUM.find((c) => c.id === route.chapterId) ?? null
-    : null;
-  const activeAlgorithm =
-    activeChapter && route.algorithmId
-      ? activeChapter.algorithms.find((a) => a.id === route.algorithmId) ?? null
-      : null;
-
-  const ActiveComponent = activeAlgorithm?.component;
-
-  return (
-    <div className="min-h-screen flex bg-[var(--surface-page)] text-[var(--ink-primary)]">
-      <Sidebar
-        chapters={CURRICULUM}
-        activeChapterId={route.chapterId}
-        activeAlgorithmId={route.algorithmId}
-        onSelectHome={() => navigate(null, null)}
-        onSelectChapter={(cid) => navigate(cid, null)}
-        onSelectAlgorithm={(cid, aid) => navigate(cid, aid)}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-      />
-
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* Mobile top bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border-soft)] bg-white/95 backdrop-blur px-4 py-3 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-900"
-          >
-            <Menu className="h-4.5 w-4.5" />
-            <span>目录</span>
-          </button>
-          <span className="text-sm font-bold text-[var(--ink-primary)] truncate max-w-[65vw]">
-            {activeAlgorithm
-              ? activeAlgorithm.title
-              : activeChapter
-                ? `第 ${activeChapter.number} 章 · ${activeChapter.title}`
-                : 'DSA Visual Lab'}
-          </span>
-        </header>
-
-        <main className="flex-1 px-5 sm:px-10 py-7 sm:py-10">
-          {ActiveComponent ? (
-            <ActiveComponent />
-          ) : activeChapter ? (
-            <ChapterPlaceholder
-              chapter={activeChapter}
-              onGoToCh14={() => navigate('ch06', 'bst-ops')}
-            />
-          ) : (
-            <DashboardHome
-              chapters={CURRICULUM}
-              onSelectChapter={(cid) => navigate(cid, null)}
-              onSelectAlgorithm={(cid, aid) => navigate(cid, aid)}
-            />
-          )}
-        </main>
-      </div>
+  const nav = <Sidebar key={current} current={current} study={study} activeId={active?.id}
+    close={() => drawer.current?.close()}/>;
+  return <div className="lab-app">
+    {!collapsed && <aside className="lab-desktop">{nav}</aside>}
+    <dialog ref={drawer} className="lab-drawer" aria-label="课程目录"
+      onClick={event => { if (event.target === drawer.current) drawer.current.close(); }}>{nav}</dialog>
+    <div className="lab-main">
+      <header className="lab-tools">
+        <button className="lab-mobile" aria-label="打开目录" onClick={() => drawer.current?.showModal()}><Menu size={21}/></button>
+        <button className="lab-desktop" title={collapsed ? '展开目录' : '收起目录'} aria-expanded={!collapsed}
+          onClick={() => setCollapsed(!collapsed)}><PanelLeft size={19}/></button>
+        <nav aria-label="当前位置">
+          {current && <><a href="#/">实验总览</a><ChevronRight size={15}/></>}
+          {active ? <><a href={'#/' + current}>{label}</a><ChevronRight size={15}/><b>{active.title}</b></> : <b>{label}</b>}
+        </nav>
+        <button className="search-trigger" aria-label="搜索实验" onClick={() => setSearch(true)}>
+          <Search size={17}/><span>搜索实验</span><kbd>Ctrl K</kbd>
+        </button>
+        {active && <StudyActions study={study} id={active.id}/>}
+      </header>
+      <main>
+        {Active && active ? <div className="lab-lesson">
+          <Active key={active.id}/>
+          <nav className="lab-pager" aria-label="切换实验">
+            {lessons[index-1] && <a href={routeFor(lessons[index-1])}><ArrowLeft size={16}/> {lessons[index-1].title}</a>}
+            {lessons[index+1] && <a href={routeFor(lessons[index+1])}>{lessons[index+1].title} <ArrowRight size={16}/></a>}
+          </nav>
+        </div> : <DashboardHome current={current} study={study}/>}
+      </main>
     </div>
-  );
+    {search && <SearchDialog close={() => setSearch(false)}/>}
+  </div>;
 }
