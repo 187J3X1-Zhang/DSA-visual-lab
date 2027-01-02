@@ -1,0 +1,7 @@
+export function scan(a: number[], key: number) {
+  const first = a.indexOf(key)
+  return a.slice(0, first < 0 ? a.length : first + 1).map((x, i) => ({
+    i, hit: x === key, codeLines: [1, 2],
+    caption: '检查下标 ' + i + ' 的值 ' + x + (key === x ? '，命中目标。' : '，与目标 ' + key + ' 不同。'),
+  }))
+}

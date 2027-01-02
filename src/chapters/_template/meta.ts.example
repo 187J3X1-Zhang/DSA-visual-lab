@@ -1,0 +1,5 @@
+export const meta = {
+  id: 'linear-scan', chapterId: 'ch06', section: '06-X', codes: '06-X',
+  title: '顺序查找', tagline: '从左到右寻找第一个目标值。', keywords: 'linear search 查找',
+  complexity: [['最坏时间', 'O(n)', '目标不存在时检查所有元素'], ['额外空间', 'O(1)', '只保存当前位置']],
+}

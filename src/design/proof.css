@@ -1,0 +1,76 @@
+.proof {
+  margin-top: 24px;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.proof > div:first-child,
+.proof > section:first-child {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+.proof :is(p, li) {
+  font-size: 15px;
+  line-height: 28px;
+  max-width: 760px;
+}
+.proof :is(h3, h4) {
+  font-size: 16px;
+  line-height: 24px;
+}
+.proof :is(button, input) {
+  font-size: 14px;
+  min-width: 0;
+}
+.proof :is(section, div, article, details) {
+  max-width: 100%;
+  min-width: 0;
+}
+.proof td,
+.proof th {
+  font-size: 14px;
+  line-height: 22px;
+}
+.proof .katex-display {
+  overflow: auto hidden;
+}
+.proof .derivation {
+  border-top: 1px solid var(--color-line);
+  padding-top: 16px;
+  margin-top: 24px;
+}
+.derivation summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+.derivation[open] summary {
+  margin-bottom: 16px;
+}
+.proof svg:not(.lucide) {
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .proof {
+    padding: 12px;
+    overflow: auto;
+  }
+  .proof .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proof :is(button, .flex) {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .proof .inline-flex {
+    flex-wrap: wrap;
+  }
+  .proof :is(p, li) {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}

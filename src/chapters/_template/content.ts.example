@@ -1,0 +1,12 @@
+import type { Content } from '../../../lesson/types'
+export const content: Content = {
+  intro: '从一行没有排过序的数中找出目标。每检查一个位置，就能确定它是否是我们要找的第一个位置。',
+  cost: '若目标只出现在末尾，或整行都没有目标，长度为 n 的数组就要比较 n 次。',
+  ideas: [['起点', '从下标 0 起逐个比较。'], ['结束条件', '没有元素命中时要检查完整个序列。']],
+  demos: [{ scenario: 'hit', at: 'start' }, { scenario: 'miss', at: 'last' }],
+  quizzes: [
+    { prompt: '相等时怎么办？', options: ['返回下标', '继续扫描'], answer: 0, explain: '此例只找第一次命中。' },
+    { prompt: '目标不存在时比较几次？', options: ['1', 'n'], answer: 1, explain: '每个元素都要检查。' },
+  ],
+  pitfalls: [['跳过第 0 格', '下标从 0 开始。'], ['返回元素值', '接口返回位置。'], ['假定互异', '输入允许重复值。']],
+}

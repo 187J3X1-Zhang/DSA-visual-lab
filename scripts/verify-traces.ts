@@ -7,16 +7,16 @@ import {
   generateBstInsertTrace,
   generateBstRemoveTrace,
   generateBstSearchTrace,
-} from '../src/chapters/ch06/algorithms/bstOpsTrace';
+} from '../src/chapters/ch06/bst-ops/trace';
 import {
   buildAvlFromKeys,
   generateAvlInsertTrace,
   generateAvlRemoveTrace,
-} from '../src/chapters/ch06/algorithms/avlRebalanceTrace';
+} from '../src/chapters/ch06/avl-rebalance/trace';
 import {
   buildFibMetricsTable,
   verifyAllFibDeletions,
-} from '../src/chapters/ch06/algorithms/avlFibTrace';
+} from '../src/chapters/ch06/avl-fib-proof/trace';
 
 // Ch 07
 import {
@@ -26,50 +26,50 @@ import {
   generateSegInsertTrace,
   generateSegQueryTrace,
   INTERVAL_PRESETS,
-} from '../src/chapters/ch07/algorithms/stabbingTrace';
+} from '../src/chapters/ch07/interval-segment/trace';
 import {
   buildRangeTree,
   generateCascadeTrace,
   generateMlstTrace,
   generateVine1DTrace,
   RANGE_2D_PRESETS,
-} from '../src/chapters/ch07/algorithms/rangeTreeTrace';
+} from '../src/chapters/ch07/range-tree/trace';
 import {
   buildKdTree,
   generateKdQueryTrace,
   KD_SLIDE20_POINTS,
-} from '../src/chapters/ch07/algorithms/kdTreeTrace';
+} from '../src/chapters/ch07/kd-tree/trace';
 
 // Ch 08
 import {
   buildLeftChainData,
   generateSplayTrace,
-} from '../src/chapters/ch08/algorithms/splayTrace';
+} from '../src/chapters/ch08/splay-tree/trace';
 import {
   buildBTreeFromKeys,
   generateBTreeTrace,
-} from '../src/chapters/ch08/algorithms/btreeTrace';
+} from '../src/chapters/ch08/b-tree/trace';
 import {
   generateRedBlackTrace,
   RB_PRESETS,
   type RBNodeSnap,
-} from '../src/chapters/ch08/algorithms/redBlackTrace';
+} from '../src/chapters/ch08/red-black/trace';
 import {
   DEFAULT_SKIPLIST_DATA,
   generateSkipListTrace,
-} from '../src/chapters/ch08/algorithms/skipListTrace';
+} from '../src/chapters/ch08/skip-list/trace';
 
 // Ch 09
 import {
   buildSeededSnapshot,
   generateHashLazyTrace,
-} from '../src/chapters/ch09/algorithms/hashLazyTrace';
-import { analyzeModularClock } from '../src/chapters/ch09/algorithms/probingTrace';
+} from '../src/chapters/ch09/hash-lazy/trace';
+import { analyzeModularClock } from '../src/chapters/ch09/collision-probing/trace';
 import {
   generateCountingSortTrace,
   generateMaxGapTrace,
   generateRadixSortTrace,
-} from '../src/chapters/ch09/algorithms/linearHashSortTrace';
+} from '../src/chapters/ch09/hash-linear-sort/trace';
 
 // Ch 12
 import {
@@ -77,41 +77,41 @@ import {
   generateDelMaxTrace,
   generateHeapSortTrace,
   generateInsertTrace,
-} from '../src/chapters/ch12/algorithms/binaryHeapTrace';
+} from '../src/chapters/ch12/binary-heap/trace';
 import {
   buildValidDaryHeap,
   generateDaryTrace,
   generateTournamentTrace,
-} from '../src/chapters/ch12/algorithms/tournamentDaryTrace';
+} from '../src/chapters/ch12/tournament-dary/trace';
 import {
   generateLeftistDelMaxTrace,
   generateLeftistInsertTrace,
   generateLeftistMeldTrace,
   LEFTIST_MELD_PRESETS,
   type LeftistNodeSnap,
-} from '../src/chapters/ch12/algorithms/leftistHeapTrace';
+} from '../src/chapters/ch12/leftist-heap/trace';
 
 // Ch 13
 import {
   computeNextBasic,
   computeNextImproved,
   generateKmpMatchTrace,
-} from '../src/chapters/ch13/algorithms/kmpTrace';
-import { generateBmTrace } from '../src/chapters/ch13/algorithms/bmTrace';
-import { generateKarpRabinTrace } from '../src/chapters/ch13/algorithms/karpRabinTrace';
+} from '../src/chapters/ch13/kmp-match/trace';
+import { generateBmTrace } from '../src/chapters/ch13/boyer-moore/trace';
+import { generateKarpRabinTrace } from '../src/chapters/ch13/karp-rabin/trace';
 
 // Ch 14
-import { generatePartitionTrace } from '../src/chapters/ch14/algorithms/partitionTrace';
-import { generateQuickSortTrace } from '../src/chapters/ch14/algorithms/quicksortTrace';
-import { generateMajorityTrace } from '../src/chapters/ch14/algorithms/majorityTrace';
-import { generateUnionSelectTrace } from '../src/chapters/ch14/algorithms/unionSelectTrace';
-import { generateQuickSelectTrace } from '../src/chapters/ch14/algorithms/quickSelectTrace';
-import { generateLinearSelectTrace } from '../src/chapters/ch14/algorithms/linearSelectTrace';
+import { generatePartitionTrace } from '../src/chapters/ch14/partition/trace';
+import { generateQuickSortTrace } from '../src/chapters/ch14/quicksort/trace';
+import { generateMajorityTrace } from '../src/chapters/ch14/majority/trace';
+import { generateUnionSelectTrace } from '../src/chapters/ch14/union-select/trace';
+import { generateQuickSelectTrace } from '../src/chapters/ch14/quick-select/trace';
+import { generateLinearSelectTrace } from '../src/chapters/ch14/linear-select/trace';
 import {
   generateShellSortTrace,
   isGOrdered,
   type ShellSeqId,
-} from '../src/chapters/ch14/algorithms/shellSortTrace';
+} from '../src/chapters/ch14/shell-sort/trace';
 
 function assert(cond: boolean, msg: string) {
   if (!cond) throw new Error(`FAIL: ${msg}`);

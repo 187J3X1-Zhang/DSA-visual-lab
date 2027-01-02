@@ -1,0 +1,98 @@
+@theme {
+  --color-bg: #f6f8fc;
+  --color-surface: #ffffff; /* 卡片、画布 */
+  --color-surface-2: #f1f5fb; /* 分段控件底、代码底、hover */
+  --color-surface-3: #e4ebf5; /* 按下态 */
+  --color-line: #dfe6f0; /* 默认分隔线、边框 */
+  --color-line-strong: #bdcbe0; /* 输入框边框 */
+  --color-ink: #17263f;
+  --color-ink-2: #384b66; /* 正文 */
+  --color-ink-3: #5e708a; /* 次要文字 */
+  --color-ink-4: #a1a1aa; /* 占位符、禁用 */
+  --color-callout-idea: #fffbeb; /* "关键点"提示框底色（极淡黄） */
+  --color-callout-idea-bd: #fde68a;
+  --color-callout-warn: #fef2f2; /* "易错"提示框底色（极淡红） */
+  --color-callout-warn-bd: #fecaca;
+}
+
+@theme {
+  --font-sans:
+    'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    'Source Han Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Consolas, 'Microsoft YaHei UI', monospace;
+}
+:root {
+  --viz-default-fill: #ffffff;
+  --viz-default-stroke: #8da5c8;
+  --viz-default-text: #18181b;
+  --viz-default-solid: #71717a;
+  --viz-a-fill: #dbeafe;
+  --viz-a-stroke: #3b82f6;
+  --viz-a-text: #1e3a8a;
+  --viz-a-solid: #2563eb;
+  --viz-b-fill: #ffedd5;
+  --viz-b-stroke: #f97316;
+  --viz-b-text: #7c2d12;
+  --viz-b-solid: #ea580c;
+  --viz-key-fill: #ede9fe;
+  --viz-key-stroke: #8b5cf6;
+  --viz-key-text: #4c1d95;
+  --viz-key-solid: #7c3aed;
+  --viz-done-fill: #dcfce7;
+  --viz-done-stroke: #22c55e;
+  --viz-done-text: #14532d;
+  --viz-done-solid: #16a34a;
+  --viz-muted-fill: #f4f4f5;
+  --viz-muted-stroke: #d4d4d8;
+  --viz-muted-text: #3f3f46;
+  --viz-muted-solid: #a1a1aa;
+  --viz-error-fill: #fee2e2;
+  --viz-error-stroke: #ef4444;
+  --viz-error-text: #7f1d1d;
+  --viz-error-solid: #dc2626;
+  --viz-rb-red-fill: #dc2626;
+  --viz-rb-red-stroke: #991b1b;
+  --viz-rb-red-text: #ffffff;
+  --viz-rb-red-solid: #dc2626;
+  --viz-rb-black-fill: #27272a;
+  --viz-rb-black-stroke: #09090b;
+  --viz-rb-black-text: #ffffff;
+  --viz-rb-black-solid: #27272a;
+  --changed: #fde68a;
+  --execution: #fef3c7;
+  --rail: #f59e0b;
+  --color-accent: #235ed2;
+  --accent-deep: #184ab1;
+  --accent-soft: #e9f1ff;
+  --accent-line: #c8dbfc;
+  --demo-edge: #8aaee9;
+  --pressed: #1749aa;
+  --float: 0 8px 24px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --edge: #92a8c9;
+  --arrow: #52525b;
+  --veil: rgba(24, 24, 27, 0.32);
+}
+
+/* Keep the original chapter palette local to catalogue surfaces. */
+.catalog [data-chapter] {
+  --color-accent: #315be4;
+  --accent-soft: #eef4ff;
+  --accent-deep: color-mix(in srgb, var(--color-accent) 80%, var(--color-ink));
+  --accent-line: color-mix(in srgb, var(--color-accent) 22%, white);
+  --demo-edge: color-mix(in srgb, var(--color-accent) 58%, white);
+}
+.catalog [data-chapter='7'],
+.catalog [data-chapter='13'] {
+  --color-accent: #057d7a;
+  --accent-soft: #e9f8f6;
+}
+.catalog [data-chapter='8'],
+.catalog [data-chapter='14'] {
+  --color-accent: #744ddd;
+  --accent-soft: #f3efff;
+}
+.catalog [data-chapter='9'] {
+  --color-accent: #bf5c15;
+  --accent-soft: #fff4e9;
+}

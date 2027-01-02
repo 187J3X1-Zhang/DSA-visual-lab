@@ -31,11 +31,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify algorithm trace invariants
-        run: npm run test:traces
+      - name: Check lessons, traces and study tools
+        run: npm run check
 
-      - name: Build static site
-        run: npm run build
+      - name: Build site and offline download
+        run: npm run build:all
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test standalone HTML without network
+        run: npm run test:smoke
+
+      - name: Check every preset in Chromium
+        run: npm run test:ui
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -1,0 +1,27 @@
+import { lazy } from 'react'
+import { list, key, trace, event } from '../../../lesson/mode'
+import { ArrayStrip } from '../../../viz/primitives/ArrayStrip'
+import { LessonPage } from '../../../lesson/LessonPage'
+import type { Definition } from '../../../lesson/types'
+import { scan } from './trace'
+import { scenarios } from './scenarios'
+import { content } from './content'
+export { content }
+
+export const lab: Definition = {
+  modes: [{
+    id: 'scan', label: '查找', scenarios, fields: [list(), key],
+    build({values = [], key = 0}) {
+      return trace(scan(values, key), ['for (int i=0; i<n; ++i)', '  if (a[i] == key) return i;', 'return -1;'], s => ({
+        phase: '扫描', title: s.hit ? '首次命中' : '比较目标值',
+        vars: { i: s.i, 目标: key, 比较: s.i + 1 }, event: event(s.hit || s.i === values.length - 1),
+        picture: <ArrayStrip items={values} pointers={{ i: s.i }} />,
+      }))
+    },
+  }],
+  proof: lazy(() => import('./proofs/Experiment')),
+}
+
+export default function Lesson() {
+  return <LessonPage lab={lab} content={content} />
+}

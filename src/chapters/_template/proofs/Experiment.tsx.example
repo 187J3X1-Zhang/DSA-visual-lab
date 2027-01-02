@@ -1,0 +1,8 @@
+import type { ProofProps } from '../../../../lesson/types'
+export default function Experiment({ values, index, seek }: ProofProps) {
+  return <div className="proof">
+    <p>每多看一格就多比较一次，最坏需要 {values.values!.length} 次。</p>
+    <button className="secondary" onClick={() => seek(0)}>从第 {index+1} 次比较返回起点</button>
+    <details className="derivation"><summary>展开推导</summary>目标不存在时，每格恰好检查一次，比较总数为 n。</details>
+  </div>
+}

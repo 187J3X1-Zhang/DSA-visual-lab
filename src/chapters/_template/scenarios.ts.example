@@ -1,0 +1,4 @@
+export const scenarios = [
+  { id: 'hit', label: '重复值', hint: '关注第一次出现的位置。', data: { values: [2, 7, 7], key: 7 } },
+  { id: 'miss', label: '未命中', hint: '需要检查每一个元素。', data: { values: [1, 4, 8], key: 0 } },
+]
